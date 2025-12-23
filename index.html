@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Password Manager - Đăng nhập</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="particles"></div>
+  
+  <main class="container">
+    <div class="logo-wrapper">
+      <div class="logo-icon">🔐</div>
+      <h1 class="logo-title">Password Vault</h1>
+      <p class="logo-subtitle">Bảo mật tuyệt đối trên thiết bị của bạn</p>
+    </div>
+
+    <div class="info-pills">
+      <div class="pill">
+        <span class="pill-icon">🔒</span>
+        <span>AES-256</span>
+      </div>
+      <div class="pill">
+        <span class="pill-icon">📱</span>
+        <span>Offline</span>
+      </div>
+      <div class="pill">
+        <span class="pill-icon">⚡</span>
+        <span>Zero-knowledge</span>
+      </div>
+    </div>
+
+    <section id="firstTimeBox" class="card hidden">
+      <div class="card-header">
+        <h2>🎉 Tạo vault mới</h2>
+        <p class="muted">Thiết lập master key để bảo vệ tất cả mật khẩu của bạn</p>
+      </div>
+
+      <form id="createForm" class="form">
+        <div class="input-group">
+          <label>
+            <span class="label-text">Master Key</span>
+            <div class="input-wrapper">
+              <input id="newMaster" type="password" autocomplete="new-password" placeholder="Tối thiểu 10 ký tự" required />
+              <div class="input-icon">🔑</div>
+            </div>
+          </label>
+        </div>
+
+        <div class="input-group">
+          <label>
+            <span class="label-text">Xác nhận Master Key</span>
+            <div class="input-wrapper">
+              <input id="newMaster2" type="password" autocomplete="new-password" placeholder="Nhập lại master key" required />
+              <div class="input-icon">✓</div>
+            </div>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-large" type="submit">
+          <span>Tạo Vault</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="hint">
+        <div class="hint-icon">💡</div>
+        <div>
+          <strong>Gợi ý mạnh:</strong> Sử dụng cụm từ dài kết hợp chữ, số và ký tự đặc biệt<br>
+          <code>Vi-du: TrongRung@2025-MatKhau!</code>
+        </div>
+      </div>
+    </section>
+
+    <section id="loginBox" class="card hidden">
+      <div class="card-header">
+        <h2>🔓 Mở khóa vault</h2>
+        <p class="muted">Nhập master key để truy cập</p>
+      </div>
+
+      <form id="loginForm" class="form">
+        <div class="input-group">
+          <label>
+            <span class="label-text">Master Key</span>
+            <div class="input-wrapper">
+              <input id="master" type="password" autocomplete="current-password" placeholder="Nhập master key" required />
+              <div class="input-icon">🔑</div>
+            </div>
+          </label>
+        </div>
+
+        <button class="btn btn-primary btn-large" type="submit">
+          <span>Đăng nhập</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+
+      <div class="danger-zone">
+        <button id="wipeBtn" class="btn btn-danger-outline" type="button">
+          <span>🗑️</span>
+          <span>Xóa vault khỏi thiết bị</span>
+        </button>
+        <p class="muted small">Hành động này không thể hoàn tác nếu không có backup</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-badge">
+        <span>🔐</span>
+        <span>PBKDF2 + AES-256-GCM</span>
+      </div>
+      <p class="muted small">Mọi dữ liệu được mã hóa cục bộ, không gửi đi đâu</p>
+      <div class="footer-copyright">
+        <p>© 2025 <strong>Trần Đức Hiếu</strong></p>
+        <a href="https://github.com/duchieutran" target="_blank" rel="noopener" class="footer-link">
+          <span>⭐</span>
+          <span>github.com/duchieutran</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

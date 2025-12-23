@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Password Manager - Quản lý mật khẩu</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="particles"></div>
+
+  <main class="container">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-icon">🔐</div>
+        <div class="brand-info">
+          <h1 class="brand-title">Password Manager</h1>
+          <p class="brand-subtitle">Quản lý mật khẩu an toàn</p>
+        </div>
+        <div class="status-badge" id="statusBadge">
+          <span class="status-dot"></span>
+          <span id="statusText">Đang mở...</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="addBtn" class="btn btn-primary btn-action" type="button">
+          <span class="btn-icon">+</span>
+          <span class="btn-text">Thêm mới</span>
+        </button>
+        <label class="btn btn-secondary btn-action" title="Import backup">
+          <span class="btn-icon">📥</span>
+          <span class="btn-text">Import</span>
+          <input id="importFile" type="file" accept="application/json" hidden />
+        </label>
+        <button id="exportBtn" class="btn btn-secondary btn-action" type="button" title="Export backup">
+          <span class="btn-icon">📤</span>
+          <span class="btn-text">Export</span>
+        </button>
+        <button id="lockBtn" class="btn btn-danger-outline btn-action" type="button" title="Khóa vault">
+          <span class="btn-icon">🔒</span>
+          <span class="btn-text">Khóa</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input id="search" class="search-input" placeholder="Tìm kiếm ứng dụng, username..." />
+      </div>
+      <button id="refreshBtn" class="btn btn-icon" type="button" title="Tải lại">
+        <span>🔄</span>
+      </button>
+    </section>
+
+    <!-- Cards Grid -->
+    <div id="vaultGrid" class="vault-grid">
+      <!-- Cards will be inserted here -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">📝</div>
+      <h3>Chưa có tài khoản nào</h3>
+      <p>Bắt đầu bằng cách thêm tài khoản đầu tiên của bạn</p>
+      <button class="btn btn-primary btn-large" onclick="document.getElementById('addBtn').click()">
+        <span>+</span>
+        <span>Thêm tài khoản đầu tiên</span>
+      </button>
+    </div>
+
+    <!-- Modal Add/Edit -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">Thêm tài khoản</h2>
+          <button id="modalClose" class="btn-close" type="button">×</button>
+        </div>
+
+        <form id="entryForm" class="form">
+          <input type="hidden" id="entryId" />
+          
+          <div class="input-group">
+            <label>
+              <span class="label-text">Ứng dụng / Website</span>
+              <div class="input-wrapper">
+                <input id="appName" required placeholder="VD: Gmail, Facebook, OLM.vn" />
+                <div class="input-icon">🌐</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label>
+              <span class="label-text">Username / Email</span>
+              <div class="input-wrapper">
+                <input id="username" required placeholder="your@email.com" />
+                <div class="input-icon">👤</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label>
+              <span class="label-text">Password</span>
+              <div class="input-wrapper">
+                <input id="password" type="password" required placeholder="••••••••" />
+                <button id="togglePw" class="input-action" type="button">👁️</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="input-group">
+            <label>
+              <span class="label-text">Ghi chú <span class="optional">(tùy chọn)</span></span>
+              <textarea id="note" rows="3" placeholder="VD: 2FA bật, câu hỏi bảo mật..."></textarea>
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button id="cancelBtn" class="btn btn-secondary" type="button">Hủy</button>
+            <button class="btn btn-primary" type="submit">
+              <span>Lưu</span>
+              <span>✓</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-content">
+      <p class="footer-copyright">
+        © 2025 <strong>Trần Đức Hiếu</strong> - All rights reserved
+      </p>
+      <a href="https://github.com/duchieutran" target="_blank" rel="noopener" class="footer-link">
+        <span class="footer-icon">⭐</span>
+        <span>github.com/duchieutran</span>
+      </a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
